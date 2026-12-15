@@ -1,0 +1,28 @@
+# Notices and credits
+
+The ROME VI landing page (romevi.net) is under the ROME VI Source-Available License 1.0 (see
+`LICENSE`). It is built with these, which are not ROME VI's own work.
+
+## Fonts
+
+Self-hosted Latin subsets in `public/fonts/`; the full license texts are in
+`public/fonts/LICENSE.txt`.
+
+| Font              | Copyright                                                                                             | License                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------- | ------------------------- |
+| Inter             | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)                              | SIL Open Font License 1.1 |
+| Schibsted Grotesk | Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk) | SIL Open Font License 1.1 |
+| Yellowtail        | By Astigmatic (Brian J. Bonislawsky); the font ships no copyright line                                | Apache License 2.0        |
+
+## Libraries
+
+The page ships no JavaScript: React and React DOM (MIT License, Copyright (c) Meta Platforms,
+Inc. and affiliates) render it to HTML at build time. Icons are drawn from Lucide (ISC License,
+Copyright (c) Lucide Contributors). Vite, Tailwind CSS, TypeScript and Biome build and check it
+under their own licenses (MIT, MIT, Apache-2.0, MIT or Apache-2.0).
+
+## Names and pictures
+
+"ROME VI" and its logos are not licensed by `LICENSE`. ROME VI is not affiliated with or
+endorsed by Rockstar Games or Take-Two Interactive; game names, pictures and marks belong to
+their owners.

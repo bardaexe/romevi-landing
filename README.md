@@ -14,8 +14,8 @@ docs (docs.romevi.net).
   colour tokens, type (Inter, Schibsted Grotesk, Yellowtail in the wordmark), radius and the
   ROME VI mark. The pink under white button text is one step deeper (`#d53083`) so the label
   passes WCAG AA.
-- Fonts are self-hosted Latin subsets in `public/fonts/` (SIL Open Font License,
-  `public/fonts/LICENSE.txt`).
+- Fonts are self-hosted Latin subsets in `public/fonts/` (Inter and Schibsted Grotesk under the
+  SIL Open Font License, Yellowtail under the Apache License 2.0; `public/fonts/LICENSE.txt`).
 
 | File              | What it is                                                                    |
 | ----------------- | ----------------------------------------------------------------------------- |
@@ -73,3 +73,12 @@ The site is static: Vercel builds it with `npm run build` and serves `dist/` (bo
   footer says so. No Rockstar or Take-Two logos, game art, screenshots or trailer material.
 - Portal accounts are for people 18 or older.
 - Features named on the page come from the ROME VI docs. When the docs change, check the page.
+
+## License
+
+The page's code is source-available, not open source: it is under the ROME VI Source-Available
+License 1.0 (`LICENSES/ROMEVI-1.0.md`). The fonts keep their own licenses. `LICENSE` is the exact
+list, `NOTICE.md` the credits, and `CONTRIBUTING.md` says how to contribute. The ROME VI
+portal's Licenses page (https://portal.romevi.net/licenses) covers every part of ROME VI.
+
+"ROME VI" and its logos are not licensed. Game names, pictures and marks belong to their owners.

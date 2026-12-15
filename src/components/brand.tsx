@@ -1,3 +1,6 @@
+// Copyright (c) 2026 ROME VI and the ROME VI contributors.
+// SPDX-License-Identifier: LicenseRef-ROMEVI-1.0
+
 import { cx } from './ui';
 
 /** The ROME VI mark (the launcher's public/logo.png, with room for its glow). Size it by height; 180 x 128 at source. */
