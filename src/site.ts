@@ -7,8 +7,8 @@ export const site = {
   privacy: 'https://portal.romevi.net/privacy',
   docs: 'https://docs.romevi.net',
   /**
-   * The community on Fluxer. Empty until the invite is chosen: the page then says the community
-   * opens soon and shows no link. Put the invite URL here (https://fluxer.gg/...).
+   * The ROME VI community on Fluxer: a never-expiring invite to #welcome. Empty means the page
+   * says the community opens soon and shows no link.
    */
-  community: '',
+  community: 'https://fluxer.gg/28qlDRxj',
 } as const;
