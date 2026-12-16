@@ -1,7 +1,10 @@
 # Notices and credits
 
 The ROME VI landing page (romevi.net) is under the ROME VI Source-Available License 1.0 (see
-`LICENSE`). It is built with these, which are not ROME VI's own work.
+`LICENSE`). The page's code is ROME VI's own; it takes no code from other projects. It is built
+with the fonts and libraries below, which are not ROME VI's own work. Everyone whose work is in
+the rest of ROME VI is credited on the portal's Licenses page (https://portal.romevi.net/licenses)
+and in the documentation (https://docs.romevi.net/players/credits).
 
 ## Fonts
 
