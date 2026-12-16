@@ -1,5 +1,5 @@
 // Copyright (c) 2026 ROME VI and the ROME VI contributors.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-ROMEVI-1.0
 
 import { ArrowUpRight, BookOpen, Download } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -360,8 +360,6 @@ function Footer() {
     { href: site.docs, label: 'Docs' },
     { href: site.privacy, label: 'Privacy' },
     ...(site.community ? [{ href: site.community, label: 'Community' }] : []),
-    { href: site.source, label: 'Source code' },
-    { href: site.credits, label: 'Credits' },
   ];
   return (
     <footer className="border-line border-t">
@@ -388,14 +386,7 @@ function Footer() {
             ROME VI is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. You need your own copy of GTA VI. Portal
             accounts are for people 18 or older.
           </p>
-          <p>
-            ROME VI is free software under the{' '}
-            <a href={site.licenses} className="underline-offset-2 transition-colors duration-150 hover:text-fg hover:underline">
-              GNU General Public License
-            </a>
-            , built on the work of many others.
-          </p>
-          <p>© 2026 ROME VI and the ROME VI contributors</p>
+          <p>© 2026 ROME VI</p>
         </div>
       </div>
     </footer>

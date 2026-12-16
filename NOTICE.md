@@ -1,16 +1,7 @@
 # Notices and credits
 
-Copyright (c) 2026 ROME VI and the ROME VI contributors.
-
-The ROME VI landing page (romevi.net) is free software under the GNU General Public License,
-version 3 or later (`LICENSE`); its source is at https://github.com/bardaexe/romevi-landing.
-
-## Credits
-
-The page's code is ROME VI's own; it takes no code from other projects. It is built with the
-fonts and libraries below, under their own licenses. Everyone whose work is in the rest of ROME
-VI is credited on the portal's Licenses page (https://portal.romevi.net/licenses) and in the
-documentation (https://docs.romevi.net/players/credits).
+The ROME VI landing page (romevi.net) is under the ROME VI Source-Available License 1.0 (see
+`LICENSE`). It is built with these, which are not ROME VI's own work.
 
 ## Fonts
 
@@ -32,7 +23,6 @@ under their own licenses (MIT, MIT, Apache-2.0, MIT or Apache-2.0).
 
 ## Names and pictures
 
-The names "ROME VI" and "Rage Online Modding Engine VI" and the ROME VI logos and artwork are
-not covered by the GPL: see `TRADEMARKS.md`. ROME VI is not affiliated with or
+"ROME VI" and its logos are not licensed by `LICENSE`. ROME VI is not affiliated with or
 endorsed by Rockstar Games or Take-Two Interactive; game names, pictures and marks belong to
 their owners.
