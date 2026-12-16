@@ -12,6 +12,7 @@ export function Footer() {
     { href: site.docs, label: 'Docs' },
     { href: site.privacy, label: 'Privacy' },
     ...(site.community ? [{ href: site.community, label: 'Community' }] : []),
+    { href: site.credits, label: 'Credits' },
   ];
   return (
     <footer className="border-line border-t">

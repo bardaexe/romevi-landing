@@ -9,6 +9,8 @@ export const site = {
   register: 'https://portal.romevi.net/register',
   privacy: 'https://portal.romevi.net/privacy',
   docs: 'https://docs.romevi.net',
+  /** The docs' Credits page: everyone whose work ROME VI is built on. */
+  credits: 'https://docs.romevi.net/players/credits',
   /**
    * The ROME VI community on Fluxer: a never-expiring invite to #welcome. Empty means the page
    * says the community opens soon and shows no link.
