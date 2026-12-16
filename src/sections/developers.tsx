@@ -1,0 +1,42 @@
+// Copyright (c) 2026 ROME VI and the ROME VI contributors.
+// SPDX-License-Identifier: LicenseRef-ROMEVI-1.0
+
+import { BookOpen } from 'lucide-react';
+import { CodeCard } from '../components/code';
+import { LinkButton } from '../components/ui';
+import { developerFacts } from '../content/developers';
+import { resourceFile, resourceLua } from '../content/samples/resource.lua';
+import { site } from '../site';
+import { Audience, Facts } from './audience';
+
+export function Developers() {
+  return (
+    <Audience
+      id="developers"
+      eyebrow="For developers"
+      title="Write resources in Lua."
+      intro={
+        <>
+          <p>
+            A resource is a folder with a{' '}
+            <code className="rounded-xs bg-fill-2 px-1 py-0.5 font-mono text-[14px] text-fg">manifest.lua</code> and Lua 5.4 scripts. It
+            runs on the server only, so players never receive your code.
+          </p>
+          <p>The docs explain how the parts fit together, and the reference lists every class, hook and native.</p>
+        </>
+      }
+      actions={
+        <LinkButton href={site.docs} variant="primary" size="md">
+          <BookOpen aria-hidden="true" />
+          Read the docs
+        </LinkButton>
+      }
+    >
+      <CodeCard file={resourceFile} lang="lua" code={resourceLua} />
+      <Facts items={developerFacts} />
+      <p className="text-fg-3 text-secondary">
+        ROME VI is young. Parts of the shared world are built but not yet tried in the game, and the docs say which.
+      </p>
+    </Audience>
+  );
+}

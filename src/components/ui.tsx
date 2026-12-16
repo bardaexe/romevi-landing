@@ -5,6 +5,9 @@ import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
+/** The page's centred column: every section's content sits in it. */
+export const COLUMN = 'mx-auto w-full max-w-[1160px] px-6 sm:px-10';
+
 const variants = {
   // The launcher's primary action: pink, a soft accent shadow, white label.
   primary:
