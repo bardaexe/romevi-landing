@@ -3,14 +3,14 @@
 
 import { BookOpen, Download } from 'lucide-react';
 import { LauncherPicture } from '../components/launcher-picture';
-import { beat, COLUMN, cx, Eyebrow, LinkButton } from '../components/ui';
+import { beat, COLUMN, classNames, Eyebrow, LinkButton } from '../components/ui';
 import { site } from '../site';
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div aria-hidden="true" className="vice-texture pointer-events-none absolute inset-0" />
-      <div className={cx(COLUMN, 'relative pt-16 pb-20 sm:pt-24 sm:pb-28')}>
+      <div className={classNames(COLUMN, 'relative pt-16 pb-20 sm:pt-24 sm:pb-28')}>
         <div className="max-w-[920px]">
           <Eyebrow className="enter-fade" style={beat(0)}>
             Multiplayer for GTA VI

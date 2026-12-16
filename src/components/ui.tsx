@@ -3,7 +3,7 @@
 
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
-export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
+export const classNames = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
 /** The page's centred column: every section's content sits in it. */
 export const COLUMN = 'mx-auto w-full max-w-[1160px] px-6 sm:px-10';
@@ -28,7 +28,7 @@ type LinkButtonProps = ComponentProps<'a'> & { variant?: keyof typeof variants; 
 export function LinkButton({ variant = 'secondary', size = 'md', className, ...props }: LinkButtonProps) {
   return (
     <a
-      className={cx(
+      className={classNames(
         'press inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium [&_svg]:shrink-0',
         variants[variant],
         sizes[size],
@@ -42,16 +42,16 @@ export function LinkButton({ variant = 'secondary', size = 'md', className, ...p
 /** The sidebar's group label: small, bold, tracked, upper case. */
 export function Eyebrow({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <p className={cx('font-semibold text-[12px] text-fg-3 uppercase leading-[16px] tracking-[0.12em]', className)} style={style}>
+    <p className={classNames('font-semibold text-[12px] text-fg-3 uppercase leading-[16px] tracking-[0.12em]', className)} style={style}>
       {children}
     </p>
   );
 }
 
 /** Timing for one element of the hero's entrance. */
-export const beat = (delay: number, rise?: number, dur?: number) =>
+export const beat = (delay: number, rise?: number, duration?: number) =>
   ({
     '--delay': `${delay}ms`,
     ...(rise === undefined ? {} : { '--rise': `${rise}px` }),
-    ...(dur === undefined ? {} : { '--dur': `${dur}ms` }),
+    ...(duration === undefined ? {} : { '--dur': `${duration}ms` }),
   }) as CSSProperties;

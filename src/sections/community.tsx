@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: LicenseRef-ROMEVI-1.0
 
 import { ArrowUpRight } from 'lucide-react';
-import { COLUMN, cx, Eyebrow, LinkButton } from '../components/ui';
+import { COLUMN, classNames, Eyebrow, LinkButton } from '../components/ui';
 import { site } from '../site';
 
 export function Community() {
   return (
     <section aria-labelledby="community-title" className="border-line border-t py-20 sm:py-24">
-      <div className={cx(COLUMN, 'flex flex-col items-start justify-between gap-8 md:flex-row md:items-center')}>
+      <div className={classNames(COLUMN, 'flex flex-col items-start justify-between gap-8 md:flex-row md:items-center')}>
         <div>
           <Eyebrow>Community</Eyebrow>
           <h2 id="community-title" className="mt-3 font-bold font-display text-[28px] text-fg leading-[34px] tracking-[-0.025em]">

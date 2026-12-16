@@ -3,7 +3,7 @@
 
 import { Download } from 'lucide-react';
 import { Wordmark } from '../components/brand';
-import { COLUMN, cx, LinkButton } from '../components/ui';
+import { COLUMN, classNames, LinkButton } from '../components/ui';
 import { sectionLinks } from '../content/nav';
 import { site } from '../site';
 
@@ -13,16 +13,16 @@ const NAV_LINK =
 export function Header() {
   return (
     <header className="sticky top-0 z-20 border-line border-b bg-page/70 backdrop-blur-lg">
-      <div className={cx(COLUMN, 'flex h-16 items-center justify-between gap-6')}>
+      <div className={classNames(COLUMN, 'flex h-16 items-center justify-between gap-6')}>
         <a href="#top" className="-mx-1.5 rounded-md px-1.5 py-1" aria-label="ROME VI, back to the top">
           <Wordmark />
         </a>
         <nav aria-label="Sections" className="flex items-center gap-8">
           <ul className="hidden items-center gap-8 lg:flex">
-            {sectionLinks.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className={NAV_LINK}>
-                  {n.label}
+            {sectionLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={NAV_LINK}>
+                  {link.label}
                 </a>
               </li>
             ))}

@@ -5,30 +5,30 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
-const ENTRY = '/src/entry-server.tsx';
+const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+const SERVER_ENTRY = '/src/entry-server.tsx';
 
 type Render = () => string;
 
 /** Loads the page's render function: from the dev server, or from a short-lived one while building. */
 async function withRender<T>(server: ViteDevServer | undefined, use: (render: Render) => T): Promise<T> {
   if (server) {
-    const mod = (await server.ssrLoadModule(ENTRY)) as { render: Render };
-    return use(mod.render);
+    const entryModule = (await server.ssrLoadModule(SERVER_ENTRY)) as { render: Render };
+    return use(entryModule.render);
   }
-  const tmp = await createServer({
+  const buildTimeServer = await createServer({
     configFile: false,
-    root,
+    root: projectRoot,
     logLevel: 'error',
     appType: 'custom',
     plugins: [react()],
     server: { middlewareMode: true, hmr: false, ws: false },
   });
   try {
-    const mod = (await tmp.ssrLoadModule(ENTRY)) as { render: Render };
-    return use(mod.render);
+    const entryModule = (await buildTimeServer.ssrLoadModule(SERVER_ENTRY)) as { render: Render };
+    return use(entryModule.render);
   } finally {
-    await tmp.close();
+    await buildTimeServer.close();
   }
 }
 
@@ -40,11 +40,11 @@ export function prerender(): Plugin {
   let server: ViteDevServer | undefined;
   return {
     name: 'romevi-prerender',
-    configureServer(s) {
-      server = s;
+    configureServer(devServer) {
+      server = devServer;
       // Nothing in the browser imports the components, so a change reloads the whole page.
-      s.watcher.on('change', (file) => {
-        if (/[\\/]src[\\/].*\.tsx?$/.test(file)) s.ws.send({ type: 'full-reload' });
+      devServer.watcher.on('change', (file) => {
+        if (/[\\/]src[\\/].*\.tsx?$/.test(file)) devServer.ws.send({ type: 'full-reload' });
       });
     },
     transformIndexHtml: {

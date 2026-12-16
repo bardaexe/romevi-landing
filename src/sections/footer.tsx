@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-ROMEVI-1.0
 
 import { Logo } from '../components/brand';
-import { COLUMN, cx } from '../components/ui';
+import { COLUMN, classNames } from '../components/ui';
 import { site } from '../site';
 
 export function Footer() {
@@ -15,7 +15,7 @@ export function Footer() {
   ];
   return (
     <footer className="border-line border-t">
-      <div className={cx(COLUMN, 'py-12')}>
+      <div className={classNames(COLUMN, 'py-12')}>
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <span className="flex items-center gap-2.5">
             <Logo className="h-8" />
@@ -23,10 +23,10 @@ export function Footer() {
           </span>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-7 gap-y-2">
-              {links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-body text-fg-2 transition-colors duration-150 hover:text-fg">
-                    {l.label}
+              {links.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="text-body text-fg-2 transition-colors duration-150 hover:text-fg">
+                    {link.label}
                   </a>
                 </li>
               ))}

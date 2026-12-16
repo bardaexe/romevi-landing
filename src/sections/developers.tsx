@@ -32,7 +32,7 @@ export function Developers() {
         </LinkButton>
       }
     >
-      <CodeCard file={resourceFile} lang="lua" code={resourceLua} />
+      <CodeCard file={resourceFile} language="lua" code={resourceLua} />
       <Facts items={developerFacts} />
       <p className="text-fg-3 text-secondary">
         ROME VI is young. Parts of the shared world are built but not yet tried in the game, and the docs say which.

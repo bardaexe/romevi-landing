@@ -36,7 +36,7 @@ export function Owners() {
         </>
       }
     >
-      <CodeCard file={serverCfgFile} lang="cfg" code={serverCfg} />
+      <CodeCard file={serverCfgFile} language="cfg" code={serverCfg} />
       <Facts items={ownerFacts} />
     </Audience>
   );

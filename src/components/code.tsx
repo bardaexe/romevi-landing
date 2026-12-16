@@ -38,54 +38,54 @@ const tone = {
 } as const;
 
 /** Colours code at build time: keywords and commands in the accent, strings, numbers and names bright, comments dim. */
-function highlight(code: string, lang: 'lua' | 'cfg'): ReactNode[] {
-  const out: ReactNode[] = [];
+function highlight(code: string, language: 'lua' | 'cfg'): ReactNode[] {
+  const nodes: ReactNode[] = [];
   let plain = '';
   const push = (text: string, kind: keyof typeof tone | null, key: number) => {
     if (!kind) {
       plain += text;
       return;
     }
-    if (plain) out.push(plain);
+    if (plain) nodes.push(plain);
     plain = '';
-    out.push(
+    nodes.push(
       <span key={key} className={tone[kind]}>
         {text}
       </span>,
     );
   };
-  if (lang === 'lua') {
-    for (const m of code.matchAll(LUA_TOKEN)) {
-      const [text, comment, str, num, word] = m;
+  if (language === 'lua') {
+    for (const match of code.matchAll(LUA_TOKEN)) {
+      const [text, comment, stringLiteral, numberLiteral, word] = match;
       const kind = comment
         ? 'comment'
-        : str || num
+        : stringLiteral || numberLiteral
           ? 'bright'
           : word && LUA_KEYWORDS.has(word)
             ? 'keyword'
             : word && /^[A-Z]/.test(word)
               ? 'bright'
               : null;
-      push(text, kind, m.index);
+      push(text, kind, match.index);
     }
   } else {
-    for (const m of code.matchAll(CFG_TOKEN)) {
-      const [text, comment, str, command] = m;
-      push(text, comment ? 'comment' : str ? 'bright' : command ? 'keyword' : null, m.index);
+    for (const match of code.matchAll(CFG_TOKEN)) {
+      const [text, comment, stringLiteral, command] = match;
+      push(text, comment ? 'comment' : stringLiteral ? 'bright' : command ? 'keyword' : null, match.index);
     }
   }
-  if (plain) out.push(plain);
-  return out;
+  if (plain) nodes.push(plain);
+  return nodes;
 }
 
 /** A code card in the launcher's card style: the file's name on top, then the code. */
-export function CodeCard({ file, code, lang }: { file: string; code: string; lang: 'lua' | 'cfg' }) {
+export function CodeCard({ file, code, language }: { file: string; code: string; language: 'lua' | 'cfg' }) {
   return (
     <figure className="overflow-hidden rounded-lg border border-line bg-fill-1">
       <figcaption className="flex h-10 items-center border-line border-b px-4 font-mono text-caption text-fg-3">{file}</figcaption>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a region that scrolls sideways must be reachable by keyboard. */}
       <pre tabIndex={0} className="overflow-x-auto px-4 py-4 font-mono text-[13px] text-fg-2 leading-[21px]">
-        <code>{highlight(code.trim(), lang)}</code>
+        <code>{highlight(code.trim(), language)}</code>
       </pre>
     </figure>
   );

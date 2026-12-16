@@ -37,6 +37,17 @@ per folder in `biome.json`): `components/` imports nothing from `sections/`, `co
 or the page; `content/` imports nothing outside itself; `sections/` use `components/`,
 `content/` and `site.ts`; the page imports only `sections/`.
 
+Two naming rules hold for all code here (the owner's, for every ROME VI repository):
+
+- **No magic numbers.** A number whose meaning isn't obvious gets a named constant with a short
+  doc comment saying what it is (`NEARLY_FULL_SHARE`, `LOGO_SOURCE_WIDTH`). Obvious ones stay
+  as they are: 0, 1, clear indexes, loop steps. Tailwind classes, CSS and design values such as
+  the hero's entrance timings are not in scope.
+- **No shortened names.** Don't bind a long path or value to a short name to save typing.
+  Names say what the thing is (`server`, `build`, `classNames`, not `s`, `b`, `cx`); imports
+  are fine, cryptic aliases are not. Plain loop counters (`i`), coordinates (`x`, `y`), `e` for
+  an event in a handler and `_` are the exceptions.
+
 The two code samples in `src/content/samples/` are real ROME VI code: every `server.cfg` command
 and every class, hook and method in them must exist in the docs' reference. Change them when the
 server changes.
