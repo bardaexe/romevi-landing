@@ -17,6 +17,8 @@ docs (docs.romevi.net).
   passes WCAG AA.
 - Fonts are self-hosted Latin subsets in `public/fonts/` (Inter and Schibsted Grotesk under the
   SIL Open Font License, Yellowtail under the Apache License 2.0; `public/fonts/LICENSE.txt`).
+  Yellowtail is cut down to the letters of "Launcher", the one word set in it; another word
+  needs a new subset of the full font (Google Fonts), made with fontTools' `pyftsubset`.
 
 | File                   | What it is                                                                                |
 | ---------------------- | ----------------------------------------------------------------------------------------- |

@@ -8,11 +8,15 @@ The ROME VI landing page (romevi.net) is under the ROME VI Source-Available Lice
 Self-hosted Latin subsets in `public/fonts/`; the full license texts are in
 `public/fonts/LICENSE.txt`.
 
+Yellowtail is modified: ROME VI cut `public/fonts/yellowtail.woff2` down to the eight letters of
+the word "Launcher" (the only word the page sets in it), with fontTools. The glyphs it keeps are
+unchanged.
+
 | Font              | Copyright                                                                                             | License                   |
 | ----------------- | ----------------------------------------------------------------------------------------------------- | ------------------------- |
 | Inter             | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)                              | SIL Open Font License 1.1 |
 | Schibsted Grotesk | Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk) | SIL Open Font License 1.1 |
-| Yellowtail        | By Astigmatic (Brian J. Bonislawsky); the font ships no copyright line                                | Apache License 2.0        |
+| Yellowtail        | Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI)                                     | Apache License 2.0        |
 
 ## Libraries
 

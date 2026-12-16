@@ -189,6 +189,11 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 == Yellowtail
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI). Available under the Apache 2.0 licence.
+
+Modified by ROME VI: yellowtail.woff2 is a subset holding only the letters of "Launcher" (L, a, u,
+n, c, h, e, r), made with fontTools (pyftsubset). The kept glyphs are unchanged.
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

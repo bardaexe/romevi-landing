@@ -69,7 +69,8 @@
 /*
  * Self-hosted Latin subsets (SIL OFL, public/fonts/LICENSE.txt). Inter and Schibsted are
  * preloaded in index.html; Inter's fallback is sized to Inter's metrics so the swap does not
- * move the text.
+ * move the text. Yellowtail (Apache 2.0) holds only the letters of "Launcher", the one word set
+ * in it: a new script word needs a new subset of the full font.
  */
 @font-face {
   font-family: "Inter";

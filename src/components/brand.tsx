@@ -21,7 +21,10 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-/** "ROME VI" as the launcher sets it: the mark, then the name heavy; a script word after it when given. */
+/**
+ * "ROME VI" as the launcher sets it: the mark, then the name heavy; a script word after it when given.
+ * The script font holds only the letters of "Launcher" (public/fonts/LICENSE.txt): another word needs a new subset.
+ */
 export function Wordmark({ script, size = 'md' }: { script?: string; size?: 'sm' | 'md' }) {
   const sm = size === 'sm';
   return (
