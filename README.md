@@ -76,9 +76,15 @@ The site is static: Vercel builds it with `npm run build` and serves `dist/` (bo
 
 ## License
 
-The page's code is source-available, not open source: it is under the ROME VI Source-Available
-License 1.0 (`LICENSES/ROMEVI-1.0.md`). The fonts keep their own licenses. `LICENSE` is the exact
-list, `NOTICE.md` the credits, and `CONTRIBUTING.md` says how to contribute. The ROME VI
-portal's Licenses page (https://portal.romevi.net/licenses) covers every part of ROME VI.
+The page's code is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, either version 3 of
+the License, or (at your option) any later version. See `LICENSE`. The fonts keep their own
+licenses. The names "ROME VI" and "Rage Online Modding Engine VI" and the ROME VI logos and
+artwork are not covered by the GPL: see `TRADEMARKS.md`. The ROME VI portal's Licenses page
+(https://portal.romevi.net/licenses) says where the source of every part of ROME VI is.
+Contributing: `CONTRIBUTING.md`.
 
-"ROME VI" and its logos are not licensed. Game names, pictures and marks belong to their owners.
+## Credits
+
+`NOTICE.md` credits the fonts and libraries the page is built with. Game names, pictures and
+marks belong to their owners.
