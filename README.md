@@ -7,9 +7,10 @@ docs (docs.romevi.net).
 ## How it is built
 
 - Vite, React and Tailwind CSS 4, in TypeScript, like the portal's web app.
-- React runs only at build time. `vite.config.ts` renders `src/entry-server.tsx` to plain HTML
-  into `index.html`; the output in `dist/` is one HTML page, one CSS file, fonts and images. The
-  page ships no JavaScript, no analytics and no tracking.
+- React runs only at build time. A Vite plugin (`build/prerender.ts`) renders
+  `src/entry-server.tsx` to plain HTML into `index.html`; the output in `dist/` is one HTML
+  page, one CSS file, fonts and images. The page ships no JavaScript, no analytics and no
+  tracking.
 - The look is the launcher's (romevi-client `src/styles.css` and `docs/DESIGN.md`): the same
   colour tokens, type (Inter, Schibsted Grotesk, Yellowtail in the wordmark), radius and the
   ROME VI mark. The pink under white button text is one step deeper (`#d53083`) so the label
@@ -17,17 +18,30 @@ docs (docs.romevi.net).
 - Fonts are self-hosted Latin subsets in `public/fonts/` (Inter and Schibsted Grotesk under the
   SIL Open Font License, Yellowtail under the Apache License 2.0; `public/fonts/LICENSE.txt`).
 
-| File              | What it is                                                                    |
-| ----------------- | ----------------------------------------------------------------------------- |
-| `src/app.tsx`     | The page: header, hero, players, server owners, developers, community, footer |
-| `src/site.ts`     | Every outside link (portal, downloads, docs, community)                       |
-| `src/components/` | The wordmark, buttons, the launcher picture and the code cards                |
-| `src/styles.css`  | Theme tokens, fonts and the hero's entrance                                   |
-| `vercel.json`     | Security headers and caching for Vercel                                       |
+| File                   | What it is                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `src/page.tsx`         | The page: the sections in order, nothing else                                             |
+| `src/sections/`        | One file per section: header, hero, players, server owners, developers, community, footer |
+| `src/content/`         | The words and lists the sections show, and the two code samples (`samples/`)              |
+| `src/components/`      | The wordmark, buttons, the launcher picture and the code cards                            |
+| `src/site.ts`          | Every outside link (portal, downloads, docs, community)                                   |
+| `src/styles.css`       | Theme tokens, fonts and the hero's entrance                                               |
+| `src/entry-server.tsx` | Renders the page to HTML                                                                  |
+| `build/prerender.ts`   | The Vite plugin that puts that HTML into `index.html`                                     |
+| `vercel.json`          | Security headers and caching for Vercel                                                   |
 
-The community link is empty in `src/site.ts` until the Fluxer invite is chosen; the page then says
-the invite opens soon. Put the invite URL in `community` to show a **Join on Fluxer** button and a
-footer link.
+Imports go one way, and `npm run lint` fails on any other (Biome's `noRestrictedImports`, set
+per folder in `biome.json`): `components/` imports nothing from `sections/`, `content/`, `site.ts`
+or the page; `content/` imports nothing outside itself; `sections/` use `components/`,
+`content/` and `site.ts`; the page imports only `sections/`.
+
+The two code samples in `src/content/samples/` are real ROME VI code: every `server.cfg` command
+and every class, hook and method in them must exist in the docs' reference. Change them when the
+server changes.
+
+The community link in `src/site.ts` is the Fluxer invite: the community section shows a
+**Join on Fluxer** button and the footer a Community link. Leave `community` empty and the page
+says the invite opens soon instead, with no link.
 
 ## Run
 
