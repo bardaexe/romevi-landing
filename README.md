@@ -51,8 +51,9 @@ Two naming rules hold for all code here (the owner's, for every ROME VI reposito
 The two code samples in `src/content/samples/` are real ROME VI code: every `server.cfg` command
 and every class, hook and method in them must exist in the docs' reference. Change them when the
 server changes. `npm run check:samples` checks them against the reference of a romevi-docs
-checkout beside this one (`node scripts/check-samples.mjs <romevi-docs>` for another place); it is
-not part of `npm run check`, which needs nothing outside this repository.
+checkout beside this one (`node scripts/check-samples.mjs <romevi-docs>` for another place), and
+`npm run check` runs it, so `npm run check` needs romevi-docs checked out beside this repository.
+Vercel runs only `npm run build`, which needs nothing outside this repository.
 
 The community link in `src/site.ts` is the Fluxer invite: the community section shows a
 **Join on Fluxer** button and the footer a Community link. Leave `community` empty and the page
@@ -74,8 +75,8 @@ npm run lint       # Biome: lint (with accessibility rules) and formatting
 npm run typecheck  # tsc
 npm run build      # typecheck, then the static site into dist/
 npm run preview    # serves dist/ at http://localhost:5181
-npm run check      # all of the above but preview
 npm run check:samples  # the code samples against ../romevi-docs/content/romevi-api.json
+npm run check      # all of the above but preview
 npm run format     # fixes formatting and import order
 ```
 
