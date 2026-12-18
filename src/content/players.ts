@@ -17,7 +17,10 @@ export const playerFacts: Fact[] = [
     text: 'Every listed server that is online, the busiest first. Search by name, owner or country, or narrow it by tag.',
   },
   { title: 'Friends', text: 'See which friends are online and where they play, and join them from the list.' },
-  { title: 'Channels', text: 'Release is the tested build for everyone. Beta and Alpha bring the next builds early.' },
+  {
+    title: 'Channels',
+    text: "Release is the tested build for everyone. Dev is the team's working build, for accounts with the developer role.",
+  },
   { title: 'Game settings', text: 'Set up the game from the launcher. Many settings apply while you play.' },
   {
     title: 'Your data',
