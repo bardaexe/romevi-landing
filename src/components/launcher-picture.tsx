@@ -5,11 +5,7 @@ import { Search, Users } from 'lucide-react';
 import { Wordmark } from './brand';
 import { classNames } from './ui';
 
-const builds = [
-  { name: 'Release', line: 'Ready to play', selected: true },
-  { name: 'Beta', line: 'Update available', selected: false },
-  { name: 'Alpha', line: 'Not installed', selected: false },
-];
+const builds = [{ name: 'Release', line: 'Ready to play', selected: true }];
 
 /** From this share of its slots taken, a server's fill bar turns from the ok colour to the warning colour. */
 const NEARLY_FULL_SHARE = 0.9;
