@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-ROMEVI-1.0
 
 /** The developers' sample: a resource's server script. Every class, hook and method in it must exist in the script API. */
-export const resourceFile = 'resources/[local]/welcome/server.lua';
+export const resourceFile = 'resources/[local]/welcome/server.pluto';
 
 export const resourceLua = `
 
