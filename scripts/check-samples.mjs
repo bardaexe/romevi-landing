@@ -8,8 +8,8 @@
  *   the Lua sample   every `Class.Name(...)` is a function or hook of that class, every
  *                    `Class(...)` a class that can be called, and every `value:Name(...)` a method
  *                    (of the class the value is named after, `player` -> Player, or of any class);
- *   the server.cfg   every line's first word is a command, and every `set <name>` names one of
- *                    the server's settings or convars; none of them retired.
+ *   the server.toml  every `[table]` is one of the server's, and every `key =` below it one of the
+ *                    keys that table has.
  *
  *   node scripts/check-samples.mjs [<romevi-docs checkout>]     (default: ../romevi-docs)
  *
@@ -24,11 +24,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_DOCS = join(ROOT, '..', 'romevi-docs');
 const SAMPLES = join(ROOT, 'src', 'content', 'samples');
 /** The reference's schema this check understands: classes with functions, methods and hooks. */
-const SCHEMA_VERSION = 3;
-/** A reference entry in use (others are ignored or refused: retired names). */
-const ACTIVE = 'active';
-/** The commands whose second word names a setting or a variable. */
-const SET_COMMANDS = new Set(['set', 'setr']);
+const SCHEMA_VERSION = 4;
 
 const EXIT_NOT_IN_REFERENCE = 1;
 const EXIT_NO_REFERENCE = 2;
@@ -112,32 +108,24 @@ function checkLua(api, lua) {
   return { problems, checked };
 }
 
-function checkCfg(api, cfg) {
-  const commands = new Map();
-  for (const command of api.commands) {
-    commands.set(command.name, command);
-    for (const alias of command.aliases ?? []) if (!commands.has(alias)) commands.set(alias, command);
-  }
-  const variables = new Map([...api.convars, ...api.settings].map((entry) => [entry.name, entry]));
+function checkToml(api, toml) {
+  const keys = new Set(api.settings.map((setting) => `${setting.table}.${setting.key}`));
+  const tables = new Set(api.settings.map((setting) => setting.table));
   const problems = [];
   const checked = new Set();
-  for (const line of cfg.split('\n')) {
-    const words = line.trim().split(/\s+/);
-    const word = words[0];
-    if (!word || word.startsWith('#') || word.startsWith('//')) continue;
-    checked.add(word);
-    const command = commands.get(word);
-    if (!command) {
-      problems.push(`${word}: the reference has no command ${word}`);
-      continue;
-    }
-    if (command.status !== ACTIVE) problems.push(`${word}: the command is ${command.status}`);
-    if (SET_COMMANDS.has(command.name) && words[1]) {
-      const name = words[1].replace(/^"|"$/g, '');
-      checked.add(`${word} ${name}`);
-      const variable = variables.get(name);
-      if (!variable) problems.push(`${word} ${name}: the server has no setting or convar ${name}`);
-      else if (variable.status && variable.status !== ACTIVE) problems.push(`${word} ${name}: the setting is ${variable.status}`);
+  let table = '';
+  for (const line of toml.split('\n')) {
+    const header = /^\[([a-z_.]+)\]/.exec(line);
+    const key = /^([a-z_]+) = /.exec(line);
+    if (header) {
+      table = header[1];
+      checked.add(`[${table}]`);
+      if (!tables.has(table)) problems.push(`[${table}]: server.toml has no such table`);
+    } else if (key) {
+      checked.add(`${table}.${key[1]}`);
+      if (!keys.has(`${table}.${key[1]}`)) problems.push(`${table}.${key[1]}: [${table}] has no key ${key[1]}`);
+    } else if (line.trim() && !line.startsWith('#')) {
+      problems.push(`${line}: neither a [table], a key nor a comment`);
     }
   }
   return { problems, checked };
@@ -147,7 +135,7 @@ const docs = resolve(process.argv[2] ?? DEFAULT_DOCS);
 const api = readReference(docs);
 const results = [
   ['resource.lua.ts', checkLua(api, sample('resource.lua.ts', 'resourceLua'))],
-  ['server.cfg.ts', checkCfg(api, sample('server.cfg.ts', 'serverCfg'))],
+  ['server.toml.ts', checkToml(api, sample('server.toml.ts', 'serverToml'))],
 ];
 let failed = false;
 for (const [file, { problems, checked }] of results) {

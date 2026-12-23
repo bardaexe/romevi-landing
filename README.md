@@ -48,7 +48,7 @@ Two naming rules hold for all code here (the owner's, for every ROME VI reposito
   are fine, cryptic aliases are not. Plain loop counters (`i`), coordinates (`x`, `y`), `e` for
   an event in a handler and `_` are the exceptions.
 
-The two code samples in `src/content/samples/` are real ROME VI code: every `server.cfg` command
+The two code samples in `src/content/samples/` are real ROME VI code: every `server.toml` key
 and every class, hook and method in them must exist in the docs' reference. Change them when the
 server changes. `npm run check:samples` checks them against the reference of a romevi-docs
 checkout beside this one (`node scripts/check-samples.mjs <romevi-docs>` for another place), and
