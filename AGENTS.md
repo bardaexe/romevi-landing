@@ -31,7 +31,7 @@ Imports go one way, and `npm run lint` fails on any other (Biome's `noRestricted
 1. **The page ships no JavaScript, analytics or tracking.** React runs only at build time.
 2. **No game art or publisher marks.** No logos, game art, screenshots or trailer material of the
    game's publisher; the footer's disclaimer stays. No secrets or personal data.
-3. **The samples are real.** Every `server.cfg` command and every class, hook and method in
+3. **The samples are real.** Every `server.toml` table and key and every class, hook and method in
    `src/content/samples/` must exist in the docs' reference (`npm run check:samples`). Features
    named on the page come from the docs; when the server or the docs change, check the page.
 4. **Self-contained.** The page links to the portal, the docs and the community, never to a

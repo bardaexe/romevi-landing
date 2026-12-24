@@ -5,7 +5,7 @@ import { ArrowUpRight, Download } from 'lucide-react';
 import { CodeCard } from '../components/code';
 import { LinkButton } from '../components/ui';
 import { ownerFacts } from '../content/owners';
-import { serverCfg, serverCfgFile } from '../content/samples/server.cfg';
+import { serverToml, serverTomlFile } from '../content/samples/server.toml';
 import { site } from '../site';
 import { Audience, Facts } from './audience';
 
@@ -36,7 +36,7 @@ export function Owners() {
         </>
       }
     >
-      <CodeCard file={serverCfgFile} language="cfg" code={serverCfg} />
+      <CodeCard file={serverTomlFile} language="toml" code={serverToml} />
       <Facts items={ownerFacts} />
     </Audience>
   );

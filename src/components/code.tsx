@@ -29,7 +29,8 @@ const LUA_KEYWORDS = new Set([
 
 // Comments, strings, numbers, words, and anything else one character at a time.
 const LUA_TOKEN = /(--[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
-const CFG_TOKEN = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*")|(^[a-z_]+)|([\s\S])/gm;
+// A [table] line, or a key at a line's start, in the accent.
+const TOML_TOKEN = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|\b\d+(?:\.\d+)?\b|\b(?:true|false)\b)|(^\[[^\]\n]*\]|^[a-z_]+)|([\s\S])/gm;
 
 const tone = {
   comment: 'text-fg-3 italic',
@@ -37,8 +38,8 @@ const tone = {
   keyword: 'text-accent-fg',
 } as const;
 
-/** Colours code at build time: keywords and commands in the accent, strings, numbers and names bright, comments dim. */
-function highlight(code: string, language: 'lua' | 'cfg'): ReactNode[] {
+/** Colours code at build time: keywords, tables and keys in the accent, strings, numbers and names bright, comments dim. */
+function highlight(code: string, language: 'lua' | 'toml'): ReactNode[] {
   const nodes: ReactNode[] = [];
   let plain = '';
   const push = (text: string, kind: keyof typeof tone | null, key: number) => {
@@ -69,9 +70,9 @@ function highlight(code: string, language: 'lua' | 'cfg'): ReactNode[] {
       push(text, kind, match.index);
     }
   } else {
-    for (const match of code.matchAll(CFG_TOKEN)) {
-      const [text, comment, stringLiteral, command] = match;
-      push(text, comment ? 'comment' : stringLiteral ? 'bright' : command ? 'keyword' : null, match.index);
+    for (const match of code.matchAll(TOML_TOKEN)) {
+      const [text, comment, value, name] = match;
+      push(text, comment ? 'comment' : value ? 'bright' : name ? 'keyword' : null, match.index);
     }
   }
   if (plain) nodes.push(plain);
@@ -79,7 +80,7 @@ function highlight(code: string, language: 'lua' | 'cfg'): ReactNode[] {
 }
 
 /** A code card in the launcher's card style: the file's name on top, then the code. */
-export function CodeCard({ file, code, language }: { file: string; code: string; language: 'lua' | 'cfg' }) {
+export function CodeCard({ file, code, language }: { file: string; code: string; language: 'lua' | 'toml' }) {
   return (
     <figure className="overflow-hidden rounded-lg border border-line bg-fill-1">
       <figcaption className="flex h-10 items-center border-line border-b px-4 font-mono text-caption text-fg-3">{file}</figcaption>
