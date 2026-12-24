@@ -14,13 +14,13 @@ export function Developers() {
     <Audience
       id="developers"
       eyebrow="For developers"
-      title="Write resources in Lua."
+      title="Write resources in Pluto."
       intro={
         <>
           <p>
             A resource is a folder with a{' '}
-            <code className="rounded-xs bg-fill-2 px-1 py-0.5 font-mono text-[14px] text-fg">manifest.lua</code> and Lua 5.4 scripts. It
-            runs on the server only, so players never receive your code.
+            <code className="rounded-xs bg-fill-2 px-1 py-0.5 font-mono text-[14px] text-fg">manifest.pluto</code> and scripts in Pluto, a
+            superset of Lua 5.5. It runs on the server only, so players never receive your code.
           </p>
           <p>The docs explain how the parts fit together, and the reference lists every class, hook and native.</p>
         </>
