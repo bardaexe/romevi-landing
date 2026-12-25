@@ -9,6 +9,8 @@ export const site = {
   register: 'https://portal.romevi.net/register',
   privacy: 'https://portal.romevi.net/privacy',
   docs: 'https://docs.romevi.net',
+  /** ROME VI as a mod in the game runtime a player already has. */
+  mod: 'https://docs.romevi.net/players/other-launchers',
   /** The docs' Credits page: everyone whose work ROME VI is built on. */
   credits: 'https://docs.romevi.net/players/credits',
   /**

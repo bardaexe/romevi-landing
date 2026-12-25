@@ -24,6 +24,6 @@ export const playerFacts: Fact[] = [
   { title: 'Game settings', text: 'Set up the game from the launcher. Many settings apply while you play.' },
   {
     title: 'Your data',
-    text: 'Gameplay telemetry helps fight cheating and is kept 90 days. Turn it off in Settings and you still join every server.',
+    text: 'While you play on servers, ROME VI records what your player does, to fight cheating, and keeps it 90 days. You read this and accept it before your first server.',
   },
 ];

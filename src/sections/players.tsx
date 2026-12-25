@@ -17,6 +17,13 @@ export function Players() {
         <>
           <p>The launcher installs ROME VI, keeps it up to date, signs you in and starts the game.</p>
           <p>ROME VI ships no game files and downloads none. You play with your own copy of GTA VI.</p>
+          <p>
+            Already playing in a runtime such as VODKA? ROME VI is{' '}
+            <a href={site.mod} className="text-accent-fg underline underline-offset-4">
+              one file in its mods folder
+            </a>
+            .
+          </p>
         </>
       }
       actions={
