@@ -75,12 +75,14 @@ npm run format                    # fixes formatting and import order
 - Read the files you change first. Run the checks yourself and report their real result lines;
   say what you could not run.
 - Keep the diff to what was asked; put other ideas in your report, not in the code.
-- Open design questions go to the owner first. Once the owner has decided, the planning model
-  (Fable) researches and writes the plan, and the implementing model (Opus) carries it out right
-  after, with no second approval. While working, don't stop to ask what you can decide sensibly:
-  decide, and list the decisions in your report.
+- Open design questions go to the owner first. Once the owner has decided, Opus 5.6
+  researches, writes the plan and carries it out right after, with no second approval. While
+  working, don't stop to ask what you can decide sensibly: decide, and list the decisions in your
+  report.
 - One agent per coherent piece of work, never one per file; parallel agents get their own
   worktree and branch, and the coordinating agent merges.
+- An agent that only runs tests or checks and reports the result uses a light model (Sonnet, low
+  effort); judging a failure and fixing it stays with Opus.
 - Stop only processes you started (a dev or preview server you launched included). Never read or
   print secrets.
 - No time estimates in plans or reports.
