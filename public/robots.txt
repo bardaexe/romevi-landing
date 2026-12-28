@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://romevi.net/sitemap.xml

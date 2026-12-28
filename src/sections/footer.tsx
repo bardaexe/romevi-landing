@@ -8,7 +8,9 @@ import { site } from '../site';
 export function Footer() {
   const links = [
     { href: site.download, label: 'Download' },
-    { href: site.portal, label: 'Portal' },
+    { href: site.servers, label: 'Server list' },
+    { href: site.install, label: 'Host a server' },
+    { href: site.reference, label: 'Script reference' },
     { href: site.docs, label: 'Docs' },
     { href: site.privacy, label: 'Privacy' },
     ...(site.community ? [{ href: site.community, label: 'Community' }] : []),

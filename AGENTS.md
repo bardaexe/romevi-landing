@@ -16,7 +16,7 @@ with a hard rule, the rule wins: stop and say so in your answer.
 | `src/sections/`                              | One file per section                                                         |
 | `src/content/`                               | The words and lists the sections show, and the two code samples (`samples/`) |
 | `src/components/`                            | Plain building blocks: wordmark, buttons, launcher picture, code cards       |
-| `src/site.ts`                                | Every outside link (portal, downloads, docs, community)                      |
+| `src/site.ts`                                | Every outside link (portal, server list, downloads, guides, community)       |
 | `src/styles.css`                             | Theme tokens, fonts, the hero's entrance                                     |
 | `src/entry-server.tsx`, `build/prerender.ts` | Render the page to HTML at build time                                        |
 | `public/`                                    | Self-hosted font subsets and pictures                                        |

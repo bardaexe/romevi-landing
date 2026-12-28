@@ -23,8 +23,8 @@ export function Hero() {
             Play GTA VI online, on servers the community runs.
           </h1>
           <p className="enter mt-6 max-w-[60ch] text-[17px] text-fg-2 leading-[28px]" style={beat(80, 8, 500)}>
-            ROME VI is a multiplayer platform for GTA VI. Get the launcher, pick a server and join. Server owners host their own worlds, and
-            developers write what happens in them.
+            ROME VI is a free multiplayer platform for GTA VI on PC, made by the community. Get the launcher, pick a server and join. Server
+            owners host their own worlds, and developers write what happens in them.
           </p>
           <div className="enter mt-9 flex flex-wrap items-center gap-3" style={beat(140, 6, 500)}>
             <LinkButton href={site.download} variant="primary" size="lg">

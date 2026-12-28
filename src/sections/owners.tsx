@@ -20,7 +20,10 @@ export function Owners() {
           <p>
             A ROME VI server is one program that you run on your own PC or a rented machine. Players find it in the launcher's server list.
           </p>
-          <p>You decide what your world is: the server starts as free roam, and everything else comes from the resources you add.</p>
+          <p>
+            You decide what your world is: the server starts as free roam, and everything else comes from the resources you add. Role play,
+            racing or your own game mode: that is up to you.
+          </p>
         </>
       }
       actions={
@@ -29,8 +32,8 @@ export function Owners() {
             <Download aria-hidden="true" />
             Download the server
           </LinkButton>
-          <LinkButton href={site.docs} variant="secondary" size="md">
-            Owner guide
+          <LinkButton href={site.install} variant="secondary" size="md">
+            How to host a server
             <ArrowUpRight aria-hidden="true" />
           </LinkButton>
         </>

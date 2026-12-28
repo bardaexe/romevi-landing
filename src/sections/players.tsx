@@ -15,7 +15,13 @@ export function Players() {
       title="Find a server, press Join."
       intro={
         <>
-          <p>The launcher installs ROME VI, keeps it up to date, signs you in and starts the game.</p>
+          <p>
+            The launcher installs ROME VI, keeps it up to date, signs you in and starts the game. The{' '}
+            <a href={site.servers} className="text-accent-fg underline underline-offset-4">
+              server list
+            </a>{' '}
+            is open to everyone, also without an account.
+          </p>
           <p>ROME VI ships no game files and downloads none. You play with your own copy of GTA VI.</p>
           <p>
             Already playing in a runtime such as VODKA? ROME VI is{' '}
